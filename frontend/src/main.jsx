@@ -2,6 +2,7 @@ import { StrictMode, Component } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import { initAnalytics } from './analytics'
 
 const isProduction = import.meta.env.PROD === true;
 
@@ -36,6 +37,8 @@ class ErrorBoundary extends Component {
     return this.props.children
   }
 }
+
+initAnalytics()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

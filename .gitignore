@@ -49,3 +49,7 @@ reports_tmp/
 # Generated repo/context dumps
 repomix_*.txt
 project_tree.txt
+
+*.db
+*.db-*
+.secret_key

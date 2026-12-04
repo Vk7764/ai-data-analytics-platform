@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { ComposedChart, Bar, Line, Legend, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import api from "../api";
-import { errorDetail } from "../utils";
+import { errorDetail, requestUpgrade } from "../utils";
 import MethodologyPanel from "./MethodologyPanel";
 
 // Computes the date range a clicked bucket represents, and which
@@ -446,7 +446,10 @@ function TimeSeriesExplorer({ datasetId, columns: rawColumns = [], dataVersion =
             <option key={col.name} value={col.name}>{col.name}</option>
           ))}
         </select>
-        <button onClick={handleExplore} disabled={loading || isPremium !== true}>
+        <button
+          onClick={isPremium === false ? () => requestUpgrade("Time Series Explorer is a Premium feature.") : handleExplore}
+          disabled={loading || isPremium === null}
+        >
           {loading ? "Loading..." : "Explore"}
         </button>
         <select value={maWindow} onChange={(e) => setMaWindow(Number(e.target.value))}>

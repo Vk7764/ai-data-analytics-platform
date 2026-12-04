@@ -53,3 +53,39 @@ These Terms are governed by the laws of India, without regard to conflict-of-law
 
 ## 12. Contact
 Questions about these Terms: vikashkumar47023@gmail.com
+
+## AI-Generated Content and No Guarantee of Accuracy
+- Insights, explanations, SQL, code, forecasts, cleaning suggestions and chat answers are produced by automated AI systems and statistical methods. They can be wrong, incomplete or misleading.
+- Results are provided for information only. They are not professional, financial, legal, medical or tax advice. You are solely responsible for checking results against your source data before relying on them.
+- Cleaning actions change your dataset. Review the preview before applying and use Undo if needed. We are not liable for data you changed, deleted or lost.
+
+## Your Data and Licence to Us
+- You own your data. You give us a limited licence to store, process and transmit it only as needed to provide the Service to you, including sending relevant parts to third-party AI providers.
+- You confirm you have the right to upload the data, including any personal data it contains, and that you have any consent required by law.
+- Do not upload data you are not permitted to share, and do not upload highly sensitive data (government ID numbers, card or bank details, health records, or data about children).
+- Share links expose a limited preview to anyone holding the link. You are responsible for choosing what you share.
+
+## Subscription, Payments and Refunds
+- Premium costs ₹199 per month, shown before payment. Each payment gives 30 days of Premium access. It does not renew automatically; you renew by paying again.
+- Payments are processed by Razorpay. We do not store card, UPI or bank details.
+- Premium features are unlocked immediately after payment, so payments are generally non-refundable.
+- We refund a payment that was charged twice, or where payment succeeded but Premium was not activated and we cannot fix it. Email [support email] within 7 days with your account email and payment ID. Approved refunds go back to the original payment method within 5 to 7 business days.
+- If your bank debits you for a failed payment, the amount is normally reversed automatically by the bank or Razorpay.
+- We may change prices for future payments with notice on this page.
+
+## Disclaimer of Warranties
+The Service is provided "as is" and "as available", without warranties of any kind, express or implied, including accuracy, fitness for a particular purpose, uninterrupted or error-free operation, or that data will never be lost. Keep your own copies of important data.
+
+## Limitation of Liability
+To the maximum extent permitted by law, we are not liable for indirect, incidental, special or consequential damages, or for loss of profits, data or business, arising from your use of the Service. Our total liability for any claim is limited to the amount you paid us in the 3 months before the claim, or ₹1,000 if you paid nothing.
+
+## Indemnity
+You agree to indemnify us against claims arising from data you upload or from your breach of these Terms.
+
+## Eligibility, Suspension and Termination
+- You must be at least 18 years old.
+- We may suspend or terminate accounts that break these Terms or abuse the Service.
+- On termination or deletion your data is removed as described in the Privacy Policy.
+
+## Governing Law and Disputes
+These Terms are governed by the laws of India. The courts at Rohtas, Bihar, India have exclusive jurisdiction, subject to any mandatory consumer rights you have. Contact us first at vikashkumar47023@gmail.com so we can try to resolve the issue informally.

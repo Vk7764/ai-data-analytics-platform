@@ -4,6 +4,15 @@
  * Strips markdown bold/italic markers (**text** or *text*) from LLM-generated text,
  * since we're rendering plain text, not markdown.
  */
+/** Opens the global upgrade dialog (listened to by UpgradeModal in App.jsx). */
+export function requestUpgrade(reason = "") {
+  try {
+    window.dispatchEvent(new CustomEvent("open-upgrade", { detail: { reason } }));
+  } catch {
+    // CustomEvent unavailable: nothing to open.
+  }
+}
+
 export function cleanMarkdown(text) {
   if (!text) return "";
   return text.replace(/\*\*(.*?)\*\*/g, "$1").replace(/\*(.*?)\*/g, "$1");

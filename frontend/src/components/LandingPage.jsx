@@ -55,7 +55,7 @@ function LandingPage({ onGetStarted, onLogin }) {
           </div>
           <div className="pricing-card pricing-card-premium">
             <h4>{t("premiumPlanTitle")}</h4>
-            <p className="pricing-price">₹499</p>
+            <p className="pricing-price">₹199<span style={{ fontSize: "14px" }}>/month</span></p>
             <p className="subtitle" style={{ fontSize: "12px", marginBottom: "12px" }}>
               {t("premiumSelfServe")}
             </p>
@@ -75,7 +75,7 @@ function LandingPage({ onGetStarted, onLogin }) {
             <footer className="landing-footer">
         <p>
           © {new Date().getFullYear()} AI Data Analytics Platform ·{" "}
-          <a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a>
+          <a href="/about.html">About</a> · <a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a>
         </p>
       </footer>
     </div>

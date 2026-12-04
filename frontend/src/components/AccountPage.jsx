@@ -200,6 +200,11 @@ function AccountPage({ onBack }) {
             <span className={`status-badge ${isPremium ? "status-ok" : ""}`}>
               {isPremium ? "Premium ⭐" : t("freePlan")}
             </span>
+            {isPremium && account.premium_until && (
+              <span className="subtitle" style={{ marginLeft: 8, fontSize: 12 }}>
+                valid until {formatDate(account.premium_until)}
+              </span>
+            )}
           </div>
           <div className="account-detail">
             <span className="account-detail-label">{t("memberSince")}</span>
@@ -222,7 +227,7 @@ function AccountPage({ onBack }) {
         </div>
       </section>
 
-      <PremiumUpgrade isPremium={isPremium} onUpgraded={loadAccount} />
+      <PremiumUpgrade isPremium={isPremium} premiumUntil={account.premium_until} onUpgraded={loadAccount} />
 
       <section className="account-section">
         <h3>Your data</h3>

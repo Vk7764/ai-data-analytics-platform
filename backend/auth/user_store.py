@@ -50,6 +50,10 @@ def _get_connection() -> sqlite3.Connection:
         conn.execute("ALTER TABLE users ADD COLUMN terms_accepted_at TEXT")
     except sqlite3.OperationalError:
         pass  # column already exists
+    try:
+        conn.execute("ALTER TABLE users ADD COLUMN premium_until TEXT")
+    except sqlite3.OperationalError:
+        pass  # column already exists
     
     try:
         # DEFAULT 1 means every account created before this feature counts as already verified.
@@ -85,6 +89,22 @@ def _verify_password(password: str, stored_hash: str) -> bool:
         return False
     dk = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 200_000)
     return hmac.compare_digest(dk, expected)
+
+
+def _effective_plan(plan, premium_until) -> str:
+    """'premium' only while the paid period runs. No expiry date = admin-granted, never expires."""
+    import datetime
+
+    if (plan or "free") != "premium":
+        return "free"
+    if not premium_until:
+        return "premium"
+    try:
+        expires = datetime.datetime.fromisoformat(premium_until)
+    except (TypeError, ValueError):
+        return "free"
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    return "premium" if expires > now else "free"
 
 
 class UserStore:
@@ -134,7 +154,7 @@ class UserStore:
         conn = _get_connection()
         try:
             row = conn.execute(
-                "SELECT id, email, plan, created_at, email_verified, full_name, organization, terms_accepted_at "
+                "SELECT id, email, plan, created_at, email_verified, full_name, organization, terms_accepted_at, premium_until "
                 "FROM users WHERE id = ?",
                 (user_id,),
             ).fetchone()
@@ -143,12 +163,13 @@ class UserStore:
             return {
                 "user_id": row[0],
                 "email": row[1],
-                "plan": row[2] or "free",
+                "plan": _effective_plan(row[2], row[8]),
                 "created_at": row[3],
                 "email_verified": True,
                 "full_name": row[5] or "",
                 "organization": row[6] or "",
                 "terms_accepted_at": row[7],
+                "premium_until": row[8],
             }
         finally:
             conn.close()
@@ -262,8 +283,42 @@ class UserStore:
     def get_plan(user_id: str) -> str:
         conn = _get_connection()
         try:
-            row = conn.execute("SELECT plan FROM users WHERE id = ?", (user_id,)).fetchone()
-            return row[0] if row and row[0] else "free"
+            row = conn.execute("SELECT plan, premium_until FROM users WHERE id = ?", (user_id,)).fetchone()
+            if not row:
+                return "free"
+            return _effective_plan(row[0], row[1])
+        finally:
+            conn.close()
+
+    @staticmethod
+    def grant_premium_days(user_id: str, days: int) -> bool:
+        """Adds paid days. A running period is extended; an admin-granted lifetime plan is left as is."""
+        import datetime
+
+        now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+        conn = _get_connection()
+        try:
+            row = conn.execute("SELECT plan, premium_until FROM users WHERE id = ?", (user_id,)).fetchone()
+            if not row:
+                return False
+            plan, until = row
+            if plan == "premium" and not until:
+                return True  # lifetime plan, nothing to extend
+            base = now
+            if plan == "premium" and until:
+                try:
+                    current = datetime.datetime.fromisoformat(until)
+                    if current > now:
+                        base = current
+                except ValueError:
+                    pass
+            new_until = (base + datetime.timedelta(days=int(days))).isoformat()
+            conn.execute(
+                "UPDATE users SET plan = 'premium', premium_until = ? WHERE id = ?",
+                (new_until, user_id),
+            )
+            conn.commit()
+            return True
         finally:
             conn.close()
 
@@ -275,7 +330,7 @@ class UserStore:
         email = email.strip().lower()
         conn = _get_connection()
         try:
-            cursor = conn.execute("UPDATE users SET plan = ? WHERE email = ?", (plan, email))
+            cursor = conn.execute("UPDATE users SET plan = ?, premium_until = NULL WHERE email = ?", (plan, email))
             conn.commit()
             return cursor.rowcount > 0
         finally:

@@ -1,1 +1,12 @@
-{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "rewrites": [
+    {
+      "source": "/(terms\\.md|privacy\\.md|robots\\.txt|sitemap\\.xml|llms\\.txt|about\\.html|favicon\\.svg|icons\\.svg)",
+      "destination": "/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

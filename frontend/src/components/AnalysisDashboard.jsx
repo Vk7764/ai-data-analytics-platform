@@ -1,7 +1,7 @@
 // frontend/src/components/AnalysisDashboard.jsx
 import { useState, useEffect } from "react";
 import { BarChart, Bar, LineChart, Line, ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { cleanMarkdown, errorDetail } from "../utils";
+import { cleanMarkdown, errorDetail, requestUpgrade } from "../utils";
 import api from "../api";
 import MethodologyPanel from "./MethodologyPanel";
 
@@ -556,9 +556,8 @@ function AnalysisDashboard({ datasetId, dataVersion, columns = [] }) {
         {mode !== "pivot" && chart && chart.chart_type !== "table" && chart.chart_type !== "histogram" && (
           <button
             className="premium-button"
-            onClick={handleDownloadChart}
-            disabled={!isPremium}
-            title={isPremium ? undefined : "Premium feature: upgrade to download high-resolution charts."}
+            onClick={isPremium ? handleDownloadChart : () => requestUpgrade("High-resolution chart downloads are a Premium feature.")}
+            title={isPremium ? undefined : "Premium feature: click to upgrade."}
           >
             ⭐ Download High-Res
           </button>

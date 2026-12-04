@@ -86,7 +86,9 @@ Rules:
 - Store your final answer in a variable called `result`. Do NOT use print statements — just assign to `result`.
 - `result` should be a simple value, dict, list, or a small DataFrame — never a raw pandas Series unless converted with .to_dict().
 - The question may be in Hindi, English, or a mix of both (Hinglish). Interpret words like "har" (meaning "each/every"), "kitna/kitne" (meaning "how many"), "sabse zyada" (meaning "maximum"), "sabse kam" (meaning "minimum") based on their common Hindi meaning, not as literal column values.
-- Do NOT read/write files, do NOT import os/sys/subprocess, do NOT use exec/eval.
+- Do NOT read/write files, do NOT import anything, do NOT use exec/eval.
+- Never use names or attributes starting with an underscore, never use .format(), .query(), .eval(), .style or .plot.
+- Never use read_* or to_* methods except to_dict, to_list and to_numpy. pd and np are already loaded; use only common functions such as pd.to_datetime, pd.to_numeric, np.mean.
 - Return ONLY the raw Python code. No explanation. No markdown code fences.
 
 Question: {question}

@@ -7,7 +7,8 @@ from functools import wraps
 import pandas as pd
 from typing import Optional, List, Dict, Any
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "app_data.db")
+DB_PATH = (os.environ.get("APP_DB_PATH") or "").strip() or os.path.join(os.path.dirname(__file__), "app_data.db")
+os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
 
 
 def _env_int(name: str, default: int) -> int:

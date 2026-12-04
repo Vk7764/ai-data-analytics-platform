@@ -25,7 +25,7 @@ function SandboxNotice() {
   }, []);
 
   if (sandboxAvailable) return null;
-
+  return null;
   return (
     <div className="dashboard-card" style={{ borderLeft: "4px solid #d97706", marginBottom: 16 }}>
       <p className="subtitle">{t("demoMode")}</p>

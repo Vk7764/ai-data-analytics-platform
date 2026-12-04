@@ -62,3 +62,44 @@ For privacy questions or data deletion requests: vikashkumar47023@gmail.com
 
 ## 9. Changes to This Policy
 We may update this Privacy Policy from time to time. We'll update the "Last updated" date above when we do.
+
+## Who We Are
+The Service is operated by Vikash Kumar ("we"), Akorhi Gola, Rohtas, Bihar, India. For personal data we act as the data fiduciary (DPDP Act) / controller (GDPR).
+
+## Grievance Officer and Contact
+Name: Vikash Kumar. Email: vikashkumar47023@gmail.com. We acknowledge requests within 3 working days and resolve them within 30 days.
+
+## What We Process and Why
+| Data | Purpose | Basis |
+|---|---|---|
+| Email, password hash, name, organisation | Account and login | Contract / consent |
+| Uploaded datasets, chat history, saved analyses | Provide the features you ask for | Contract / consent |
+| Payment status and payment ID | Activate Premium, refunds, accounting | Contract / legal obligation |
+| Usage counts, error logs with request IDs | Security, rate limits, debugging | Legitimate interest |
+| Feedback you send | Improve the Service | Consent |
+| Anonymous usage analytics | Understand traffic and features | Consent / legitimate interest |
+
+## AI Processing and Third Parties
+- To answer your requests we send parts of your data (column names, summary statistics, sample values and your questions) to third-party AI providers, which may include OpenRouter, Groq, Google, Mistral, Hugging Face and Anthropic. Obvious personal data such as emails, phone numbers and card numbers is masked before sending, but masking is not perfect. Do not upload data you cannot share.
+- Other processors: Hugging Face (hosting), Vercel (website), Backblaze B2 (encrypted database backups), Razorpay (payments), Resend/Brevo (email), PostHog (analytics).
+- These providers may process data outside India, including in the United States. By using the Service you agree to this transfer.
+- We do not sell your personal data and do not use your data to train our own models.
+
+## Retention
+- Datasets, history and settings are kept until you delete them or your account.
+- AI output is cached up to 14 days.
+- Backups may keep deleted data for up to 72 hours before they expire.
+- Payment records are kept as long as the law requires.
+- Feedback is kept until you delete your account.
+
+## Your Rights
+You can ask to access, correct, download or delete your data, withdraw consent, and nominate someone to act for you (DPDP Act). If you are in the EU/UK you also have the rights to restriction, objection and portability, and to complain to your data protection authority. Use the Account page (data export and deletion) or email vikashkumar47023@gmail.com.
+
+## Security and Breaches
+We use hashed passwords, access controls, per-user data separation and rate limiting. No system is fully secure. If a breach affects your personal data we will notify you and the authorities as the law requires.
+
+## Children
+The Service is for people aged 18 and over. We do not knowingly collect children's data. Contact us if you think a child has signed up.
+
+## Cookies and Analytics
+We store your login token in your browser to keep you signed in. If analytics are enabled they are used only to count visits and feature use. We do not send your dataset contents or email address to the analytics tool. [If you add a cookie banner, describe it here.]

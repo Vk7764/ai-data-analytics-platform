@@ -1,0 +1,15 @@
+# AI Data Analytics Platform
+
+> Free web app that cleans, analyzes and reports on CSV, Excel, JSON and SQL data. It offers AI chat over your data (English, Hindi, Hinglish), anomaly detection, forecasting, root cause analysis and PDF/Excel/PowerPoint reports.
+
+## Key facts
+- Type: web application (no install). Free plan; Premium ₹199 per month.
+- Inputs: CSV, XLSX, JSON, SQL, public file URL.
+- Strengths: safe data cleaning with preview and undo, labelled AI output, deterministic quality reports, read-only share links.
+- Built by Vikash Kumar, India.
+
+## Pages
+- [Home](https://ai-data-analytics-platform-yqdn.vercel.app/): the app and sign-up
+- [About](https://ai-data-analytics-platform-yqdn.vercel.app/about.html): full feature description
+- [Terms of Service](https://ai-data-analytics-platform-yqdn.vercel.app/terms)
+- [Privacy Policy](https://ai-data-analytics-platform-yqdn.vercel.app/privacy)

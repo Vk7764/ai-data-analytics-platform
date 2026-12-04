@@ -168,6 +168,7 @@ def delete_account(user_id: str) -> None:
         for table, column in [
             ("scheduled_exports", "user_id"),
             ("saved_analyses", "user_id"),
+            ("feedback", "user_id"),
             ("dataset_shares", "owner_user_id"),
             ("user_branding", "user_id"),
             ("ai_usage", "user_id"),

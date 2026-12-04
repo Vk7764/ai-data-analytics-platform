@@ -1,5 +1,7 @@
 # backend/api/routes.py
 import datetime
+import hmac
+import html as html_lib
 import io
 import os
 import re
@@ -7,7 +9,7 @@ import threading
 from urllib.parse import urlparse, urljoin
 
 import requests
-from fastapi import APIRouter, UploadFile, File, HTTPException, Depends, Request
+from fastapi import APIRouter, UploadFile, File, HTTPException, Depends, Request, Header
 from starlette.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
@@ -53,6 +55,8 @@ from backend.scheduling.schedule_store import ScheduleStore, validate_webhook_ur
 from backend.scheduling.runner import execute_schedule, failure_reason
 
 from backend.auth.verification import send_verification_email, email_failure_message
+from backend.utils.email_sender import send_email
+from backend.utils import feedback_store
 
 from backend.utils.ai_gate import (
     AICache, QuotaExceeded, cached_ai_call, quota_or_http_429, refund_quota, get_usage_info,
@@ -107,7 +111,8 @@ def payments_create_order(current_user: str = Depends(require_auth), _rl=Depends
     user = UserStore.get_user(current_user)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
-    if UserStore.get_plan(current_user) == "premium":
+    # Renewal is allowed. Only an admin-granted lifetime plan (no expiry date) is blocked.
+    if user.get("plan") == "premium" and not user.get("premium_until"):
         return {"already_premium": True}
     try:
         order = payments.create_order(current_user, user["email"])
@@ -4813,6 +4818,64 @@ def health_check():
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "ai_generated": False,
     }
+
+
+FEEDBACK_CATEGORIES = {"bug", "idea", "question", "feedback"}
+
+
+class FeedbackRequest(BaseModel):
+    category: str = "feedback"
+    message: str
+    page: Optional[str] = None
+
+
+@router.post("/feedback")
+def submit_feedback(
+    request: FeedbackRequest,
+    current_user: str = Depends(require_auth),
+    _rl=Depends(rate_limit(security_limiter)),
+):
+    message = str(request.message or "").strip()
+    if not 5 <= len(message) <= 2000:
+        raise HTTPException(status_code=400, detail="Feedback must be between 5 and 2000 characters.")
+    category = request.category if request.category in FEEDBACK_CATEGORIES else "feedback"
+    page = str(request.page or "")[:200]
+
+    try:
+        feedback_store.save_feedback(current_user, category, message, page)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail="Feedback could not be saved. Please try again.") from e
+
+    notify_to = (os.environ.get("FEEDBACK_NOTIFY_EMAIL") or "").strip()
+    if notify_to:
+        try:
+            sender = UserStore.get_user(current_user) or {}
+            send_email(
+                to_email=notify_to,
+                subject=f"[Feedback: {category}] new message",
+                body_html=(
+                    f"<p><b>From:</b> {html_lib.escape(str(sender.get('email', '')))}</p>"
+                    f"<p><b>Page:</b> {html_lib.escape(page)}</p>"
+                    f"<p>{html_lib.escape(message)}</p>"
+                ),
+            )
+        except Exception:
+            pass  # The message is already stored.
+
+    return {"message": "Thank you! Your feedback was received."}
+
+
+@router.get("/admin/feedback")
+def admin_list_feedback(
+    limit: int = 100,
+    x_admin_key: str = Header(None),
+    _rl=Depends(rate_limit(login_limiter)),
+):
+    """Read feedback with: curl -H "X-Admin-Key: <ADMIN_SECRET_KEY>" https://<backend>/api/admin/feedback"""
+    secret = os.environ.get("ADMIN_SECRET_KEY", "")
+    if not secret or not hmac.compare_digest((x_admin_key or "").encode("utf-8"), secret.encode("utf-8")):
+        raise HTTPException(status_code=403, detail="Invalid admin key")
+    return {"feedback": feedback_store.list_feedback(max(1, min(int(limit), 500)))}
 
 
 @router.get("/usage")

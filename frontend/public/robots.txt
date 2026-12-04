@@ -5,3 +5,5 @@ Disallow: /shared/
 Disallow: /reset-password
 Disallow: /verify-email
 Disallow: /confirm-delete
+
+Sitemap: https://ai-data-analytics-platform-yqdn.vercel.app/sitemap.xml

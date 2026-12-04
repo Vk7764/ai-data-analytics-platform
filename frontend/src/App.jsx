@@ -42,6 +42,9 @@ import UploadForm from "./components/UploadForm";
 import BrandingSettings from "./components/BrandingSettings";
 import CompareDatasets from "./components/CompareDatasets";
 import SandboxNotice from "./components/SandboxNotice";
+import UpgradeModal from "./components/UpgradeModal";
+import FeedbackButton from "./components/FeedbackButton";
+import { track } from "./analytics";
 import { useLanguage } from "./i18n";
 
 const DataCleaning = lazy(() => import("./components/DataCleaning"));
@@ -174,6 +177,7 @@ function App() {
   };
 
   const handleUploadSuccess = (data) => {
+    track("dataset_uploaded");
     setDatasetData(data);
     setDataVersion((v) => v + 1);
   };
@@ -265,6 +269,8 @@ function App() {
   return (
     <div className="app-container">
       <ServerWakingBanner />
+      <UpgradeModal />
+      <FeedbackButton />
       <header className="app-header">
         <div className="app-header-left">
           <HistoryDrawer

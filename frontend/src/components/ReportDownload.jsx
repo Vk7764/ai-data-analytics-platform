@@ -1,7 +1,7 @@
 // frontend/src/components/ReportDownload.jsx
 import { useState, useEffect } from "react";
 import api from "../api";
-import { errorDetail } from "../utils";
+import { errorDetail, requestUpgrade } from "../utils";
 
 function ReportDownload({ datasetId }) {
   const [loading, setLoading] = useState(null);
@@ -79,15 +79,15 @@ function ReportDownload({ datasetId }) {
           {loading === "csv" ? "Generating..." : "Download CSV"}
         </button>
         <button
-          onClick={() => handleDownload("json")}
-          disabled={loading !== null || !isPremium}
+          onClick={() => (isPremium ? handleDownload("json") : requestUpgrade("JSON export is a Premium feature."))}
+          disabled={loading !== null}
           title={isPremium ? undefined : "Premium feature: upgrade to export JSON."}
         >
           {loading === "json" ? "Generating..." : "⭐ Download JSON"}
         </button>
         <button
-          onClick={() => handleDownload("sql")}
-          disabled={loading !== null || !isPremium}
+          onClick={() => (isPremium ? handleDownload("sql") : requestUpgrade("SQL export is a Premium feature."))}
+          disabled={loading !== null}
           title={isPremium ? undefined : "Premium feature: upgrade to export SQL scripts."}
         >
           {loading === "sql" ? "Generating..." : "⭐ Download SQL Script"}
@@ -95,7 +95,7 @@ function ReportDownload({ datasetId }) {
       </div>
 
       {!isPremium && (
-        <p className="subtitle">JSON and SQL exports are Premium features. Contact us to upgrade.</p>
+        <p className="subtitle">JSON and SQL exports are Premium features. Click a ⭐ button to upgrade.</p>
       )}
 
       {error && <p className="error-text">{error}</p>}

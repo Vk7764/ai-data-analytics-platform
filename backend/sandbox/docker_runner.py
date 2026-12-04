@@ -5,6 +5,12 @@ import json
 import threading
 import time
 import uuid
+
+from backend.sandbox.subprocess_runner import (
+    SubprocessSandboxError,
+    run_code_in_subprocess,
+    subprocess_sandbox_enabled,
+)
 from typing import Any
 import pandas as pd
 
@@ -42,6 +48,8 @@ def is_sandbox_available() -> bool:
     or the Docker daemon answers `docker info` within 3 seconds. The result is cached for 60 seconds.
     """
     if unsafe_local_exec_allowed():
+        return True
+    if subprocess_sandbox_enabled():
         return True
 
     now = time.monotonic()
@@ -93,6 +101,12 @@ def run_code_in_sandbox(code: str, df: pd.DataFrame, timeout_seconds: int = 30) 
     - Runs as a temporary container that is removed after execution (--rm)
     - Dataset and code are piped via stdin/stdout JSON, avoiding host volume mounts.
     """
+    if subprocess_sandbox_enabled():
+        try:
+            return run_code_in_subprocess(code, df, timeout_seconds)
+        except SubprocessSandboxError as e:
+            raise DockerSandboxError(str(e))
+
     payload = json.dumps({"code": code, "csv": df.to_csv(index=False)})
 
     container_name = f"analytics-sandbox-{uuid.uuid4().hex[:12]}"

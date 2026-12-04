@@ -17,7 +17,7 @@ function loadRazorpayScript() {
   });
 }
 
-function PremiumUpgrade({ isPremium, onUpgraded }) {
+function PremiumUpgrade({ isPremium, premiumUntil = null, onUpgraded }) {
   const [status, setStatus] = useState(null); // {enabled, public_key, price_inr}
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null);
@@ -29,7 +29,8 @@ function PremiumUpgrade({ isPremium, onUpgraded }) {
       .catch(() => setStatus({ enabled: false }));
   }, []);
 
-  if (isPremium || !status || !status.enabled) return null;
+  // Lifetime (admin-granted) premium has no expiry date and needs no payment; timed premium can renew.
+  if ((isPremium && !premiumUntil) || !status || !status.enabled) return null;
 
   const handleUpgrade = async () => {
     setBusy(true);
@@ -50,7 +51,7 @@ function PremiumUpgrade({ isPremium, onUpgraded }) {
         amount: orderRes.data.amount,
         currency: orderRes.data.currency,
         name: "AI Data Analytics Platform",
-        description: "Premium plan upgrade",
+        description: "Premium plan, 30 days",
         order_id: orderRes.data.order_id,
         theme: { color: "#0e7c66" },
         handler: async (response) => {
@@ -94,7 +95,9 @@ function PremiumUpgrade({ isPremium, onUpgraded }) {
         reports, custom branding, JSON and SQL exports, and scheduled automated exports.
       </p>
       <button onClick={handleUpgrade} disabled={busy}>
-        {busy ? "Opening payment..." : `Upgrade to Premium (₹${status.price_inr})`}
+        {busy
+          ? "Opening payment..."
+          : `${isPremium ? "Renew Premium for 30 days" : "Upgrade to Premium"} (₹${status.price_inr}/month)`}
       </button>
       {message && (
         <p className={message.type === "ok" ? "success-text" : "error-text"}>{message.text}</p>

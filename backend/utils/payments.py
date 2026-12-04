@@ -32,6 +32,7 @@ from backend.auth.user_store import UserStore
 from backend.database.dataset_store import DB_PATH, configure_sqlite_connection
 
 RAZORPAY_ORDERS_URL = "https://api.razorpay.com/v1/orders"
+PREMIUM_DAYS = 30  # access granted per successful payment
 _ORDER_ID_PATTERN = re.compile(r"^[A-Za-z0-9_]{1,64}$")
 
 
@@ -53,9 +54,9 @@ def get_public_key() -> str:
 
 def premium_price_inr() -> int:
     try:
-        return max(1, int(os.environ.get("PREMIUM_PRICE_INR", "499")))
+        return max(1, int(os.environ.get("PREMIUM_PRICE_INR", "199")))
     except (TypeError, ValueError):
-        return 499
+        return 199
 
 
 def is_configured() -> bool:
@@ -174,13 +175,27 @@ def fetch_order(order_id: str):
         return None
 
 
+def _order_fully_paid(data) -> bool:
+    """True only for a paid INR order whose paid amount covers the full order amount."""
+    if not isinstance(data, dict) or data.get("status") != "paid":
+        return False
+    if data.get("currency") != "INR":
+        return False
+    try:
+        amount = int(data.get("amount") or 0)
+        amount_paid = int(data.get("amount_paid") or 0)
+    except (TypeError, ValueError):
+        return False
+    return amount > 0 and amount_paid >= amount
+
+
 def order_is_paid(order_id: str, user_id: str = None) -> bool:
     """
     Double-checks with Razorpay that the order is actually paid, not just signed.
     When user_id is given, the order must also have been created for that user.
     """
     data = fetch_order(order_id)
-    if not data or data.get("status") != "paid":
+    if not _order_fully_paid(data):
         return False
     if user_id is not None:
         notes = data.get("notes")
@@ -200,8 +215,7 @@ def upgrade_to_premium(user_id: str, order_id: str = None, payment_id: str = Non
         return False
 
     if not order_id:
-        return UserStore.set_plan(user["email"], "premium")
-
+        return UserStore.grant_premium_days(user_id, PREMIUM_DAYS)
     claim = _claim_order(order_id, payment_id or "", user_id)
     if claim == "other_user":
         return False
@@ -209,7 +223,7 @@ def upgrade_to_premium(user_id: str, order_id: str = None, payment_id: str = Non
         return UserStore.get_plan(user_id) == "premium"
 
     try:
-        upgraded = UserStore.set_plan(user["email"], "premium")
+        upgraded = UserStore.grant_premium_days(user_id, PREMIUM_DAYS)
     except Exception:
         _release_claim(order_id)
         raise
@@ -243,7 +257,7 @@ def handle_webhook_event(raw_body: bytes) -> str:
         return "ignored"
 
     order_data = fetch_order(order_id)
-    if not order_data or order_data.get("status") != "paid":
+    if not _order_fully_paid(order_data):
         return "ignored"
 
     notes = order_data.get("notes")

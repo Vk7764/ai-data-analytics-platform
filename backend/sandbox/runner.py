@@ -20,19 +20,20 @@ SAFE_BUILTINS = {
     "round": round, "abs": abs, "range": range, "list": list,
     "dict": dict, "str": str, "int": int, "float": float, "bool": bool,
     "print": print,
+    "set": set, "tuple": tuple, "enumerate": enumerate, "zip": zip,
+    "any": any, "all": all, "isinstance": isinstance,
 }
 
 
 def _run(code: str, df: pd.DataFrame):
-    safe_globals = {"__builtins__": SAFE_BUILTINS, "pd": pd, "np": np}
-    local_vars = {"df": df}
+    namespace = {"__builtins__": SAFE_BUILTINS, "pd": pd, "np": np, "df": df}
 
-    exec(code, safe_globals, local_vars)
+    exec(code, namespace)
 
-    if "result" not in local_vars:
+    if "result" not in namespace:
         raise RuntimeError("Generated code did not set a 'result' variable.")
 
-    result = local_vars["result"]
+    result = namespace["result"]
 
     if isinstance(result, pd.DataFrame):
         result = result.to_dict(orient="records")

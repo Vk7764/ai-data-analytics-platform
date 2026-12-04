@@ -116,6 +116,18 @@ api.interceptors.response.use(
     if (AI_ENDPOINT_PATTERN.test(error?.config?.url || "")) {
       window.dispatchEvent(new Event("ai-usage-updated"));
     }
+    const premiumDetail = error.response?.data?.detail;
+    if (
+      error.response?.status === 403 &&
+      typeof premiumDetail === "string" &&
+      /requires a Premium plan/i.test(premiumDetail)
+    ) {
+      try {
+        window.dispatchEvent(new CustomEvent("open-upgrade", { detail: { reason: premiumDetail } }));
+      } catch {
+        // CustomEvent unavailable: the normal error message still shows.
+      }
+    }
     if (error.response?.status === 401 && !AUTH_NO_LOGOUT_PATTERN.test(error?.config?.url || "")) {
       // Session expired or invalid. Clear the token and notify the app so it
       // can show the login screen with a clear message, instead of a hard

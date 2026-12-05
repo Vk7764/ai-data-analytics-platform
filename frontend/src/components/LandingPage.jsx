@@ -75,7 +75,7 @@ function LandingPage({ onGetStarted, onLogin }) {
             <footer className="landing-footer">
         <p>
           © {new Date().getFullYear()} AI Data Analytics Platform ·{" "}
-          <a href="/about.html">About</a> · <a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a>
+          <a href="/features.html">Features</a> · <a href="/about.html">About</a> · <a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a>
         </p>
       </footer>
     </div>

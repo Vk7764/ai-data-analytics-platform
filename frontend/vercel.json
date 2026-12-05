@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/(terms\\.md|privacy\\.md|robots\\.txt|sitemap\\.xml|llms\\.txt|about\\.html|favicon\\.svg|icons\\.svg)",
+      "source": "/(terms\\.md|privacy\\.md|robots\\.txt|sitemap\\.xml|llms\\.txt|about\\.html|features\\.html|favicon\\.svg|icons\\.svg)",
       "destination": "/$1"
     },
     {

@@ -10,6 +10,7 @@
 
 ## Pages
 - [Home](https://ai-data-analytics-platform-yqdn.vercel.app/): the app and sign-up
-- [About](https://ai-data-analytics-platform-yqdn.vercel.app/about.html): full feature description
+- [Features](https://ai-data-analytics-platform-yqdn.vercel.app/features.html): full feature description
+- [About](https://ai-data-analytics-platform-yqdn.vercel.app/about.html): who it is for and how it works
 - [Terms of Service](https://ai-data-analytics-platform-yqdn.vercel.app/terms)
 - [Privacy Policy](https://ai-data-analytics-platform-yqdn.vercel.app/privacy)

@@ -96,6 +96,14 @@ function LegalPage({ title, file }) {
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `${title} – AI Data Analytics Platform`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [title]);
+
+  useEffect(() => {
     fetch(file)
       .then((res) => res.text())
       .then((text) => {
